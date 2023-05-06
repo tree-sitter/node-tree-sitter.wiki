@@ -24,7 +24,7 @@ Create a file to parse as a benchmark, for example all files in Python's standar
 
 ```sh
 git clone https://github.com/python/cpython.git
-git checkout f508800
+#git checkout f508800
 find cpython/Lib/ -type f -name "*.py" -exec cat {} + > sample_python_code.py
 ```
 
