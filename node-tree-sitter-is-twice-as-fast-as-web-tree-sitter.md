@@ -1,4 +1,4 @@
-web-tree-sitter (installed with `npm install web-tree-sitter`) can run in both the browser and natively, node-tree-sitter (installed with `npm install tree-sitter`) can only run natively but it runs faster.
+web-tree-sitter (`npm install web-tree-sitter`) can run in both the browser and natively, node-tree-sitter (`npm install tree-sitter`) can only run natively but it runs faster.
 
 Parsing Python's entire standard library (about 800,000 lines of code), we get these results on an M1 (Arm) Macbook Air with 8GB of RAM (lower is better):
 
