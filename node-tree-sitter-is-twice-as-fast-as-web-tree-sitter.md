@@ -3,8 +3,8 @@ web-tree-sitter (installed with `npm install web-tree-sitter`) can run in both t
 Parsing Python's entire standard library (about 800,000 lines of code), we get these results on an M1 (Arm) Macbook Air with 8GB of RAM:
 
 ```
-web-tree-sitter:  5144ms
 node-tree-sitter: 2221ms
+web-tree-sitter:  5144ms
 ```
 
 a 2.3x speedup.
@@ -20,15 +20,15 @@ npm install tree-sitter tree-sitter-cli web-tree-sitter tree-sitter-python
 npx tree-sitter build-wasm node_modules/tree-sitter-python
 ```
 
-Next, create a file that we will parse as a bench mark. For this test I concatenated all the files in Python's standard library into one file
+Create a file to parse as a benchmark, for example all files in Python's standard library concatenated into one file:
 
-```js
+```sh
 git clone https://github.com/python/cpython.git
 git checkout f508800
 find cpython/Lib/ -type f -name "*.py" -exec cat {} + > sample_python_code.py
 ```
 
-Next, create the two files that will parse the code in the two possible ways:
+Create the two JavaScript files that will parse that file in the two possible ways:
 
 native.js
 
