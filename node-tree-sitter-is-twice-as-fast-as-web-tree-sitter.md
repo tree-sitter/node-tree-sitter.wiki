@@ -1,10 +1,10 @@
-You can run JavaScript through a web browser or directly on your computer through Node.js. web-tree-sitter (installed with `npm install web-tree-sitter`) can run in both the browser and natively, node-tree-sitter (installed with `npm install tree-sitter`) can only run natively but it runs faster.
+web-tree-sitter (installed with `npm install web-tree-sitter`) can run in both the browser and natively, node-tree-sitter (installed with `npm install tree-sitter`) can only run natively but it runs faster.
 
 Parsing Python's entire standard library (about 800,000 lines of code), we get these results on an M1 (Arm) Macbook Air with 8GB of RAM:
 
 ```
-web-tree-sitter parse time: 5144ms
-node-tree-sitter parse time: 2221ms
+web-tree-sitter:  5144ms
+node-tree-sitter: 2221ms
 ```
 
 a 2.3x speedup.
@@ -13,6 +13,7 @@ Here's how to reproduce these results:
 
 ```sh
 mkdir /tmp/tree-sitter-vs-node-tree-sitter
+cd /tmp/tree-sitter-vs-node-tree-sitter
 npm init -y
 # add `"type": "module",` to package.json
 npm install tree-sitter tree-sitter-cli web-tree-sitter tree-sitter-python
@@ -63,7 +64,7 @@ const file = fs.readFileSync("./sample_python_code.py", "utf8");
 const start = process.hrtime.bigint();
 parser.parse(file);
 const end = process.hrtime.bigint();
-console.log(`web-tree-sitter parse time: ${(end - start) / 1000000n}ms`);
+console.log(`web-tree-sitter parse time:  ${(end - start) / 1000000n}ms`);
 ```
 
 and run them:
