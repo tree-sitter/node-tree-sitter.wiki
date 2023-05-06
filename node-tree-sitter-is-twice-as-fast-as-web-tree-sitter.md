@@ -33,7 +33,7 @@ Create the two JavaScript files that will parse that file in the two possible wa
 native.js
 
 ```js
-import Parser from "@curlconverter/tree-sitter";
+import Parser from "tree-sitter";
 import Python from "tree-sitter-python";
 import fs from "fs";
 
